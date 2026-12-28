@@ -146,7 +146,7 @@ img{max-width:100%;height:auto;display:block}a{color:inherit}
 footer{background:var(--noche);color:#C7DBEC;padding:30px max(5vw,20px)}footer .cont{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;font-size:15px}footer img{height:26px;width:auto;margin-right:auto}
 @media(max-width:820px){.cto .cont{grid-template-columns:minmax(0,1fr)}.cto .izq img{display:none}}
 </style>
-<section class="banda cto" id="contacto"><div class="cont"><div class="izq"><h2>Contanos qué querés regar</h2><p>Un jardín, un balcón, un vivero o una obra. Dejanos tus datos y te contactamos.</p><p style="margin-top:24px"><a class="boton sol" id="wa" href="https://wa.me/5491165060595?text=Hola%2C%20%C2%BFme%20das%20info%20sobre%20Inteligota%3F" target="_blank" rel="noopener">Escribinos por WhatsApp</a></p><img src="img/gota.webp" width="461" height="700" alt="" loading="lazy"></div>
+<section class="banda cto" id="contacto"><div class="cont"><div class="izq"><h2>Contanos qué querés regar</h2><p>Un jardín, un balcón, un vivero o una obra. Dejanos tus datos y te contactamos.</p><p style="margin-top:24px"><a class="boton sol" id="wa" href="https://wa.me/5491165060595?text=Hola%2C%20%C2%BFme%20das%20info%20sobre%20Inteligota%3F" target="_blank" rel="noopener">Escribinos por WhatsApp</a></p><p style="margin-top:16px">O por mail: <a href="mailto:inteligota@gmail.com" style="color:#fff">inteligota@gmail.com</a></p><img src="img/gota.webp" width="461" height="700" alt="" loading="lazy"></div>
 <form id="form" novalidate>
 <label for="motivo">¿Qué necesitás?<select id="motivo"><option value="instala">Presupuesto de riego</option><option value="catalogo">Cotizar insumos</option><option value="reunion">Pedir una reunión</option><option value="riego">Ver funcionando el equipo propio</option><option value="otro">Otra consulta</option></select></label>
 <label for="nombre">Tu nombre<input id="nombre" maxlength="60" autocomplete="name"></label>
@@ -158,7 +158,7 @@ footer{background:var(--noche);color:#C7DBEC;padding:30px max(5vw,20px)}footer .
 <button class="boton sol" id="enviar">Enviar</button><p id="av" role="status">Usamos tus datos solo para responderte.</p></form>
 <div id="gracias" tabindex="-1" hidden><h3 id="gt"></h3><p id="gp"></p><p><a class="boton sol" id="gi" href="https://wa.me/5491165060595" target="_blank" rel="noopener">Abrir WhatsApp</a></p></div></div></section>
 </main>
-<footer><div class="cont"><img src="img/logo.png" width="110" height="26" alt="inteligota"><a href="https://www.instagram.com/inteligota/" rel="noopener">Instagram @inteligota</a><span>InteliGota · Cultivamos soluciones, cuidamos el futuro · Argentina</span></div></footer>
+<footer><div class="cont"><img src="img/logo.png" width="110" height="26" alt="inteligota"><a href="https://www.instagram.com/inteligota/" rel="noopener">Instagram @inteligota</a><a href="mailto:inteligota@gmail.com">inteligota@gmail.com</a><span>InteliGota · Cultivamos soluciones, cuidamos el futuro · Argentina</span></div></footer>
 
 <script>
 {
@@ -216,7 +216,7 @@ $('form').onsubmit=async e=>{e.preventDefault();
     const r=await fetch(RECIBE,{method:'POST',body:new URLSearchParams({motivo:v('motivo'),nombre:v('nombre'),tel:t,rubro:v('rubro'),zona:v('zona'),usa:v('usa'),msj:v('msj'),web:v('web')}),signal:c.signal});clearTimeout(k);
     if(!(await r.json()).ok)throw 0;
     $('form').reset();fin('¡Recibimos tus datos!','Te vamos a escribir por WhatsApp.',false);
-  }catch(x){av('No se pudo enviar. Probá de nuevo, o escribinos por Instagram a @inteligota.',true)}
+  }catch(x){av('No se pudo enviar. Probá de nuevo, o escribinos a inteligota@gmail.com.',true)}
   b.disabled=false;b.textContent='Enviar'};
 
 // Si la página se actualiza mientras alguien escribe, no pierde lo que puso
